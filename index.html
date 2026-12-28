@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b13">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AMIGO AI">
+  <title>AMIGO AI</title>
+  <meta name="description" content="AMIGO AI - העוזר האישי החכם שלך">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="amigo.css">
+</head>
+<body>
+  <div class="phone-shell">
+    <header class="topbar">
+      <button class="profile-btn" id="profileBtn" aria-label="פרופיל"><span class="avatar-small">נ</span></button>
+      <button class="brand" id="homeBrand" aria-label="בית"><span class="brand-mark">A</span><span><b>AMIGO</b><em>AI</em></span></button>
+      <button class="icon-btn" id="themeBtn" aria-label="החלפת ערכת נושא">☾</button>
+    </header>
+
+    <main>
+      <section class="view active" id="homeView">
+        <div class="welcome"><div><span class="eyebrow">בוקר טוב, נעם 👋</span><h1>איך אוכל לעזור?</h1></div><button class="history-btn" id="historyBtn" aria-label="היסטוריית צ'אט">◷</button></div>
+        <div class="chat-card" id="chatCard">
+          <div id="messages" class="messages"><div class="message ai"><div class="mini-logo">A</div><div class="bubble">שלום נעם! אני AMIGO AI — העוזר האישי שלך. במה נתחיל היום?</div></div></div>
+          <div class="suggestions" id="suggestions"><button data-prompt="צור לי תוכנית משימות ליומיים הקרובים">📋 תכנן לי משימה</button><button data-prompt="סכם את המסמך הבא באופן ברור וקצר">📝 סיכום מסמך</button><button data-prompt="צור רעיונות מקוריים לפוסט בפייסבוק">✨ יצירת תוכן</button></div>
+          <div class="composer"><button class="attach-btn" id="attachBtn" aria-label="צרף קובץ">＋</button><input id="messageInput" type="text" placeholder="שאל את AMIGO AI..." autocomplete="off"><button class="mic-btn" id="micBtn" aria-label="דיבור">◉</button><button class="send-btn" id="sendBtn" aria-label="שליחה">➤</button><input id="fileInput" type="file" hidden></div>
+        </div>
+        <div class="section-heading"><h2>כלים מהירים</h2><button id="allToolsBtn">הכול</button></div>
+        <div class="quick-grid">
+          <button class="quick-card purple" data-tool="tasks"><span class="quick-icon">✓</span><span>משימות</span><small>יומן ותזכורות</small></button>
+          <button class="quick-card blue" data-tool="create"><span class="quick-icon">✦</span><span>מעבדת יצירה</span><small>AI ועיצוב</small></button>
+          <button class="quick-card cyan" data-tool="files"><span class="quick-icon">▰</span><span>הקבצים שלי</span><small>ניהול ושיתוף</small></button>
+          <button class="quick-card pink" data-tool="translate"><span class="quick-icon">文</span><span>תרגום</span><small>כל שפה, כל מקום</small></button>
+        </div>
+        <div class="section-heading"><h2>ההתקדמות שלי</h2></div>
+        <div class="progress-card"><div class="progress-ring"><span id="progressValue">68%</span></div><div><strong>יעדי היום</strong><p><b id="doneTasks">4</b> מתוך 6 משימות הושלמו</p></div><button id="tasksBtn" aria-label="פתח משימות">‹</button></div>
+      </section>
+
+      <section class="view" id="toolsView">
+        <div class="page-title"><button class="back-btn" data-back="home">›</button><h1>כלים</h1></div>
+        <div class="tool-search"><span>⌕</span><input id="toolSearch" placeholder="חיפוש כלי..."></div>
+        <div class="tools-grid" id="toolsGrid">
+          <button data-name="מנהל הורדות קבצים PDF Word ZIP" data-tool="downloads"><span>⇩</span><b>הורדות</b></button>
+          <button data-name="מנהל קבצים תיקיות ענן" data-tool="files"><span>▰</span><b>קבצים</b></button>
+          <button data-name="מעבדת יצירה תמונות לוגו פוסטר סרטון" data-tool="create"><span>✦</span><b>יצירה AI</b></button>
+          <button data-name="תרגום שפות טקסט" data-tool="translate"><span>文</span><b>תרגום</b></button>
+          <button data-name="משימות לוח שנה תזכורות" data-tool="tasks"><span>✓</span><b>משימות</b></button>
+          <button data-name="מחשבון מתמטיקה" data-tool="calculator"><span>＋</span><b>מחשבון</b></button>
+          <button data-name="מזג אויר תחזית" data-tool="weather"><span>☀</span><b>מזג אוויר</b></button>
+        </div>
+      </section>
+
+      <section class="view" id="createView">
+        <div class="page-title"><button class="back-btn" data-back="home">›</button><h1>מעבדת יצירה</h1></div>
+        <div class="create-hero"><span>AMIGO LAB</span><h2>מה תרצה ליצור?</h2><div class="prompt-box"><input id="createPrompt" placeholder="תאר את הרעיון שלך..."><button id="generateBtn">יצירה ✦</button></div></div>
+        <div class="section-heading"><h2>מה אפשר ליצור</h2></div>
+        <div class="creation-grid"><button data-create="תמונה"><span>🖼️</span><b>תמונה</b></button><button data-create="לוגו"><span>💠</span><b>לוגו</b></button><button data-create="פוסטר"><span>🎨</span><b>פוסטר</b></button><button data-create="סרטון"><span>🎬</span><b>סרטון</b></button><button data-create="מצגת"><span>📊</span><b>מצגת</b></button><button data-create="אתר"><span>🌐</span><b>אתר</b></button></div>
+        <div id="creationResult" class="creation-result"></div>
+      </section>
+
+      <section class="view" id="profileView">
+        <div class="page-title"><button class="back-btn" data-back="home">›</button><h1>הפרופיל שלי</h1></div>
+        <div class="profile-head"><div class="large-avatar">נ</div><div><h2>נעם דוד</h2><p>החשבון האישי שלך</p></div></div>
+        <div class="settings-list"><button id="accountBtn"><span>👤</span><b>פרטים אישיים</b><i>‹</i></button><button id="languageBtn"><span>🌐</span><b>שפה</b><small>עברית</small><i>‹</i></button><button id="privacyBtn"><span>🔒</span><b>פרטיות ואבטחה</b><i>‹</i></button><button id="savedBtn"><span>☆</span><b>שמורים ויצירות</b><i>‹</i></button><button class="danger" id="logoutBtn"><span>↪</span><b>התנתקות</b></button></div>
+      </section>
+
+      <section class="view" id="featureView"><div class="page-title"><button class="back-btn" data-back="home">›</button><h1 id="featureTitle">כלי</h1></div><div id="featureContent"></div></section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="ניווט ראשי"><button class="nav-item active" data-view="homeView"><span>⌂</span><b>בית</b></button><button class="nav-item" data-view="toolsView"><span>⊞</span><b>כלים</b></button><button class="nav-center" id="navCreate" aria-label="יצירה"><span>＋</span></button><button class="nav-item" data-view="createView"><span>✦</span><b>יצירה</b></button><button class="nav-item" data-view="profileView"><span>◉</span><b>פרופיל</b></button></nav>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="amigo.js"></script>
+</body>
+</html>
