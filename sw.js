@@ -1,5 +1,5 @@
 const CACHE = "amigo-ai-v1";
-const ASSETS = ["/index.html", "/amigo.css", "/amigo.js", "/manifest.webmanifest"];
+const ASSETS = ["./", "./index.html", "./amigo.css", "./ultra.css", "./ultra.js", "./manifest.webmanifest"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
@@ -18,5 +18,5 @@ self.addEventListener("fetch", event => {
       caches.open(CACHE).then(cache => cache.put(event.request, copy));
     }
     return response;
-  }).catch(() => caches.match("/index.html"))));
+  }).catch(() => caches.match("./index.html"))));
 });

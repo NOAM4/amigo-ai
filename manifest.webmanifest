@@ -1,8 +1,8 @@
 {
-  "name": "AMIGO AI",
-  "short_name": "AMIGO AI",
+  "name": "AMIGO AI ULTRA",
+  "short_name": "AMIGO ULTRA",
   "description": "העוזר האישי החכם שלך",
-  "start_url": "/index.html",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#090b13",
   "theme_color": "#090b13",
